@@ -25,7 +25,6 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 # ── Lazy imports (keep startup fast) ───────────────────────
 import database.db_manager as db
-from utils.pdf_processor   import ingest_pdf
 from utils.student_profiler import (
     build_student_profile,
     get_performance_dataframe,
@@ -56,12 +55,12 @@ html, body, [class*="css"] { font-family: 'Inter', sans-serif; }
 .metric-card {
     background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
     border-radius: 12px;
-    padding: 20px 24px;
+    padding: 20px 6px;
     color: white;
     text-align: center;
     box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
 }
-.metric-card .value { font-size: 2rem; font-weight: 700; }
+.metric-card .value { font-size: 1.45rem; font-weight: 700; }
 .metric-card .label { font-size: 0.85rem; opacity: 0.85; margin-top: 4px; }
 
 /* ── Gap Severity Badges ── */
@@ -281,6 +280,8 @@ def page_home():
 
     # ── Quick Recommendations ─────────────────────────────
     recs = generate_recommendations(sid)
+    if not recs and not db.get_all_documents():
+        st.info("Start with Upload PDF. Add your notes, then open Q&A to ask a question or Take Quiz to check your understanding.")
     if recs:
         st.markdown("### 🎯 Today's Recommendations")
         for rec in recs[:3]:
@@ -313,6 +314,7 @@ def page_upload():
 
         if submit and uploaded:
             with st.spinner(f"Processing **{uploaded.name}**… This may take a minute."):
+                from utils.pdf_processor import ingest_pdf
                 result = ingest_pdf(
                     file_bytes = uploaded.read(),
                     filename   = uploaded.name,

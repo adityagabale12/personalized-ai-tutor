@@ -36,7 +36,7 @@ _embeddings: Optional[HuggingFaceEmbeddings] = None
 def get_embeddings() -> HuggingFaceEmbeddings:
     """
     Lazy-load the HuggingFace embedding model.
-    Uses all-MiniLM-L6-v2: fast, accurate, 384-dim vectors.
+    Uses the configured BGE model with normalized embeddings.
     """
     global _embeddings
     if _embeddings is None:

@@ -112,7 +112,9 @@ def detect_gaps_from_interactions(student_id: str) -> List[Dict]:
 
     for record in interactions:
         topics     = json.loads(record.get("topics_covered") or "[]")
-        confidence = record.get("confidence") or 0.5
+        confidence = record.get("confidence")
+        if confidence is None:
+            confidence = 0.5
 
         for topic in topics:
             topic_confidence[topic].append(confidence)

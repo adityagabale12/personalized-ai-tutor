@@ -1,0 +1,8 @@
+# Per-user study data and generated retrieval indexes
+/data/
+__pycache__/
+*.py[cod]
+.env
+.venv/
+.streamlit/secrets.toml
+.pytest_cache/
