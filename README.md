@@ -11,7 +11,7 @@ Turn a PDF into a study session. Ask a question about your notes, take a quiz, t
 Use Python 3.11 in a virtual environment. Run these commands from a terminal.
 
 ```bash
-git clone https://github.com/adityagabale12/-Personalized-AI-Tutor-with-Adaptive-Learning-Knowledge-Gap-Detection-.git ai-tutor
+git clone https://github.com/adityagabale12/personalized-ai-tutor.git ai-tutor
 cd ai-tutor
 python -m venv .venv
 source .venv/bin/activate
